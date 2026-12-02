@@ -8,8 +8,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "orders")
@@ -24,6 +28,11 @@ public class Order {
     @ManyToOne(optional = false)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
+
+    @OneToMany
+    @JoinColumn(name = "order_id", insertable = false, updatable = false)
+    @OrderBy("id")
+    private List<OrderItem> items = new ArrayList<>();
 
     @Column(nullable = false)
     private String status;
@@ -46,6 +55,10 @@ public class Order {
 
     public String getCustomerFullName() {
         return customer.getFullName();
+    }
+
+    public List<OrderItem> getItems() {
+        return items;
     }
     public String getCustomerAddress() {
         return customer.getAddress();
